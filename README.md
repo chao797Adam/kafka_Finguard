@@ -309,6 +309,7 @@ The original `transaciton` spelling in the two aggregation table names is retain
 - **Watermark testing:** aggregation accuracy was reconciled, but controlled late-event, window completeness and failure-recovery tests remain future work.
 - **Email reliability:** SMTP delivery is a side effect; retries may cause duplicate notifications. Production delivery would benefit from an idempotent alert ledger, retry handling and a scalable delivery service rather than driver-side collection.
 - **Security and scope:** this is a simulated portfolio project, not a production banking system. Only reviewed, authorized synthetic data and sanitized code/screenshots should be published. Dashboard development is outside the implemented scope.
+- **Cloud-native streaming alternative:** This project uses Confluent Cloud as the managed Kafka platform. In an Azure-native architecture, Azure Event Hubs with its Kafka-compatible endpoint could be used as an alternative, with appropriate changes to connection and authentication configurations while retaining the core Spark Structured Streaming processing logic.
 
 ## Acknowledgements
 
