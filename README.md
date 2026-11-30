@@ -8,24 +8,11 @@ The project adapts a reference tutorial to Databricks Free Edition, with an alte
 
 ## 1. Architecture & Technology Stack
 
-```mermaid
-flowchart LR
-    K[Python Producer / Kafka] --> BT[Bronze Transactions]
-    J[JSON / Unity Catalog Volume] --> BW[Bronze Watchlist]
-    C[Customer SQL Seed] --> BC[Bronze Customers]
-    BT --> ST[Silver Transactions]
-    BW --> SW[Silver Watchlist]
-    BC --> SC[Silver Customers MV]
-    ST --> HV[High Value Alert]
-    SC --> HV
-    ST --> FA[Fraud Card Alert]
-    SW --> FA
-    SC --> FA
-    ST --> TW[Tumbling Window]
-    ST --> SL[Sliding Window]
-    HV --> E1[Email Sink]
-    FA --> E2[Fraud Email Sink]
-```
+### End-to-End Architecture
+
+![FinGuard streaming pipeline architecture and lineage](Assets/linearge.png)
+
+The actual Databricks pipeline lineage above shows the source streams, Bronze and Silver transformations, Gold alert and aggregation models, and both email notification sinks. The customer materialized view is supplied by a separate pipeline. The displayed execution metrics are explained in Section 8.
 
 | Component | Technology / approach |
 |---|---|
@@ -272,7 +259,7 @@ The initial validation confirmed that all 47 emitted aggregation windows matched
 
 A subsequent ordinary pipeline refresh processed both source streams and exercised all four Gold models and both notification sinks.
 
-![End-to-end incremental pipeline lineage](Assets/linearge.png)
+The pipeline lineage screenshot in Section 1 shows the execution metrics for this refresh. The following table summarizes those results.
 
 | Stage | Output | Records in this refresh |
 |---|---|---:|
