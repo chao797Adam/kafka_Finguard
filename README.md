@@ -313,4 +313,15 @@ The original `transaciton` spelling in the two aggregation table names is retain
 
 ## Acknowledgements
 
-This project is adapted from the FinGuard streaming fraud detection reference tutorial. The Free Edition customer-ingestion alternative, independent SQL reconciliation and documented incremental execution results reflect the implementation presented here. Original tutorial code and datasets remain subject to their respective redistribution terms.
+This project is adapted from the FinGuard streaming fraud detection
+reference tutorial.
+
+**Reference Tutorial:**
+[FinGuard Streaming Fraud Detection — YouTube](https://www.youtube.com/watch?v=SsE5ZfxtiOI)
+
+The Free Edition customer-ingestion alternative, independent SQL
+reconciliation and documented incremental execution results reflect
+the implementation presented here.
+
+Original tutorial code and datasets remain subject to their
+respective redistribution terms.
